@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mirage LSD — Decart AI Realtime Video</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>Mirage LSD</h1>
+        <p class="subtitle">Realtime AI video transformation powered by Decart</p>
+      </header>
+
+      <div class="controls">
+        <div class="control-group">
+          <label for="api-key">API Key</label>
+          <input
+            type="password"
+            id="api-key"
+            placeholder="Enter your Decart API key"
+          />
+        </div>
+
+        <div class="control-group">
+          <label for="video-source">Video Source</label>
+          <div class="source-buttons">
+            <button id="btn-sample" class="source-btn active">
+              Sample Video
+            </button>
+            <button id="btn-upload" class="source-btn">Upload File</button>
+            <button id="btn-camera" class="source-btn">Camera</button>
+          </div>
+          <input type="file" id="video-upload" accept="video/*" hidden />
+        </div>
+
+        <div class="control-group">
+          <label for="prompt-input">Style Prompt</label>
+          <div class="prompt-row">
+            <input
+              type="text"
+              id="prompt-input"
+              placeholder="e.g. Cyberpunk city, Anime style, Oil painting..."
+              value="Anime style"
+            />
+            <label class="enhance-label">
+              <input type="checkbox" id="enhance-toggle" checked />
+              Enhance
+            </label>
+          </div>
+        </div>
+
+        <div class="control-group presets">
+          <label>Quick Styles</label>
+          <div class="preset-buttons">
+            <button class="preset-btn" data-prompt="Anime style">Anime</button>
+            <button class="preset-btn" data-prompt="Cyberpunk city with neon lights">Cyberpunk</button>
+            <button class="preset-btn" data-prompt="Oil painting in the style of Van Gogh">Van Gogh</button>
+            <button class="preset-btn" data-prompt="Lego World">Lego</button>
+            <button class="preset-btn" data-prompt="Studio Ghibli animation style">Ghibli</button>
+            <button class="preset-btn" data-prompt="Pixel art retro game">Pixel Art</button>
+            <button class="preset-btn" data-prompt="Watercolor painting with soft edges">Watercolor</button>
+            <button class="preset-btn" data-prompt="Dark fantasy gothic cathedral">Gothic</button>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="btn-connect" class="btn-primary" disabled>
+            Connect
+          </button>
+          <button id="btn-disconnect" class="btn-danger" hidden>
+            Disconnect
+          </button>
+          <span id="status" class="status">Disconnected</span>
+        </div>
+      </div>
+
+      <div class="video-container">
+        <div class="video-panel">
+          <h3>Input</h3>
+          <video id="video-input" muted playsinline></video>
+        </div>
+        <div class="video-panel">
+          <h3>Output (Transformed)</h3>
+          <video id="video-output" autoplay playsinline></video>
+        </div>
+      </div>
+
+      <div id="error-banner" class="error-banner" hidden></div>
+
+      <div id="stats-panel" class="stats-panel" hidden>
+        <span id="stat-fps">FPS: --</span>
+        <span id="stat-bitrate">Bitrate: --</span>
+        <span id="stat-rtt">RTT: --</span>
+        <span id="stat-time">Time: 0s</span>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
